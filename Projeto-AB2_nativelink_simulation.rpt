@@ -19,6 +19,6 @@ Sim dir               :  simulation\modelsim
 
 Info: Starting NativeLink simulation with Questa Intel FPGA software
 Sourced NativeLink script c:/users/home/desktop/carolina/p3/sistemas digitais/quartus/common/tcl/internal/nativelink/modelsim.tcl
-Warning: File Projeto-AB2_run_msim_rtl_vhdl.do already exists - backing up current file as Projeto-AB2_run_msim_rtl_vhdl.do.bak
+Warning: File Projeto-AB2_run_msim_rtl_vhdl.do already exists - backing up current file as Projeto-AB2_run_msim_rtl_vhdl.do.bak4
 Info: Spawning Questa Intel FPGA Simulation software 
 Info: NativeLink simulation flow was successful

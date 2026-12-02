@@ -1,0 +1,32 @@
+proc testa {a b} {
+    
+    force -freeze /tb_interativo/dividendo 10#$a 0
+    force -freeze /tb_interativo/divisor   10#$b 0
+
+    force -freeze /tb_interativo/comece 1 0
+    run 20 ns
+    force -freeze /tb_interativo/comece 0 0
+
+    if {$b == 0} {
+        set ciclos 6
+    } else {
+        set ciclos [expr {2 * ($a / $b) + 8}]
+    }
+    run [expr {$ciclos * 10}] ns
+
+    set qh [string map {"\"" "" "'" ""} [examine -hex /tb_interativo/quociente]]
+    set rh [string map {"\"" "" "'" ""} [examine -hex /tb_interativo/resto]]
+    set er [string map {"\"" "" "'" ""} [examine /tb_interativo/erro_div0]]
+    scan $qh %x q
+    scan $rh %x r
+
+    puts "------------------------------------------------"
+    puts "Teste: $a / $b"
+    puts "Circuito : quociente = $q (hex $qh), resto = $r, erro_div0 = $er"
+    if {$b == 0} {
+        puts "Esperado : erro_div0 = 1 (quociente e resto ficam como estavam)"
+    } else {
+        puts "Esperado : quociente = [expr {$a / $b}], resto = [expr {$a % $b}], erro_div0 = 0"
+    }
+    puts "------------------------------------------------"
+}

@@ -72,7 +72,8 @@ begin
         testa(64, 8);
         testa(255, 255);
         testa(77, 0);
-        testa(9, 3);       -- erro volta a 0
+        testa(9, 3); 
+		  testa(200, 13);  -- erro volta a 0
 
         if erros = 0 then
             report "TODOS OS TESTES PASSARAM" severity note;

@@ -1,0 +1,43 @@
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity tb_interativo is
+end entity tb_interativo;
+
+architecture teste of tb_interativo is
+    constant PERIODO : time := 10 ns;
+
+    -- sinais de entrada (o console do Questa vai forcar os valores)
+    signal clk       : std_logic := '0';
+    signal rst       : std_logic := '1';           -- comeca em reset
+    signal comece    : std_logic := '0';
+    signal dividendo : std_logic_vector(7 downto 0) := (others => '0');
+    signal divisor   : std_logic_vector(7 downto 0) := (others => '0');
+
+    -- sinais de saida
+    signal quociente : std_logic_vector(7 downto 0);
+    signal resto     : std_logic_vector(7 downto 0);
+    signal erro_div0 : std_logic;
+    signal hex0, hex1 : std_logic_vector(6 downto 0);
+begin
+    -- clock continuo: inverte a cada meio periodo
+    clk <= not clk after PERIODO / 2;
+
+    -- reset no inicio: fica em '1' por 25 ns e depois solta
+    rst <= '0' after 25 ns;
+
+    -- circuito que sera testado
+    uut : entity work.divisor_inteiro
+        port map (
+            clk       => clk,
+            rst       => rst,
+            comece    => comece,
+            dividendo => dividendo,
+            divisor   => divisor,
+            quociente => quociente,
+            resto     => resto,
+            erro_div0 => erro_div0,
+            hex0      => hex0,
+            hex1      => hex1
+        );
+end architecture teste;
